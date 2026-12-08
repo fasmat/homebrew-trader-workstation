@@ -5,7 +5,7 @@ cask "trader-workstation-latest" do
   arch arm: "arm", intel: "x64"
   os = on_arch_conditional arm: "macos", intel: "macosx"
 
-  version "10.53.1b"
+  version "10.53.1c"
   sha256 :no_check
 
   url "https://download2.interactivebrokers.com/installers/tws/latest-standalone/tws-latest-standalone-#{os}-#{arch}.dmg"
@@ -18,7 +18,11 @@ cask "trader-workstation-latest" do
     regex(/"buildVersion"\s*:\s*"(\d+(?:\.\d+)+[a-z]*)"/i)
   end
 
-  conflicts_with cask: ["trader-workstation", "trader-workstation-stable", "trader-workstation-beta"]
+  conflicts_with cask: [
+    "trader-workstation",
+    "trader-workstation-beta",
+    "trader-workstation-stable",
+  ]
 
   installer script: {
     executable: "#{staged_path}/Trader Workstation #{version.major_minor} Installer.app/Contents/MacOS/JavaApplicationStub",

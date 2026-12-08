@@ -5,7 +5,7 @@ cask "trader-workstation-beta" do
   arch arm: "arm", intel: "x64"
   os = on_arch_conditional arm: "macos", intel: "macosx"
 
-  version "10.54.0f"
+  version "10.54.0g"
   sha256 :no_check
 
   url "https://download2.interactivebrokers.com/installers/tws/beta/tws-beta-#{os}-#{arch}.dmg"
@@ -19,7 +19,11 @@ cask "trader-workstation-beta" do
   end
 
   auto_updates true
-  conflicts_with cask: ["trader-workstation", "trader-workstation-stable", "trader-workstation-latest"]
+  conflicts_with cask: [
+    "trader-workstation",
+    "trader-workstation-latest",
+    "trader-workstation-stable",
+  ]
 
   installer script: {
     executable: "#{staged_path}/Trader Workstation Installer.app/Contents/MacOS/JavaApplicationStub",
