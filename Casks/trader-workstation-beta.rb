@@ -19,7 +19,11 @@ cask "trader-workstation-beta" do
   end
 
   auto_updates true
-  conflicts_with cask: ["trader-workstation", "trader-workstation-stable", "trader-workstation-latest"]
+  conflicts_with cask: [
+    "trader-workstation",
+    "trader-workstation-latest",
+    "trader-workstation-stable",
+  ]
 
   installer script: {
     executable: "#{staged_path}/Trader Workstation Installer.app/Contents/MacOS/JavaApplicationStub",

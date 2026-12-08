@@ -18,7 +18,11 @@ cask "trader-workstation-latest" do
     regex(/"buildVersion"\s*:\s*"(\d+(?:\.\d+)+[a-z]*)"/i)
   end
 
-  conflicts_with cask: ["trader-workstation", "trader-workstation-stable", "trader-workstation-beta"]
+  conflicts_with cask: [
+    "trader-workstation",
+    "trader-workstation-beta",
+    "trader-workstation-stable",
+  ]
 
   installer script: {
     executable: "#{staged_path}/Trader Workstation #{version.major_minor} Installer.app/Contents/MacOS/JavaApplicationStub",

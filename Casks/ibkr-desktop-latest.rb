@@ -24,7 +24,10 @@ cask "ibkr-desktop-latest" do
     end
   end
 
-  conflicts_with cask: ["ibkr", "ibkr-desktop-beta"]
+  conflicts_with cask: [
+    "ibkr",
+    "ibkr-desktop-beta",
+  ]
   depends_on :macos
 
   installer script: {
