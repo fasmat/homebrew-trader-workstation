@@ -14,6 +14,7 @@ jobs:
   detect_casks:
     name: Detect Casks to test
     runs-on: ubuntu-26.04
+    timeout-minutes: 1
     outputs:
       casks: ${{ steps.detect.outputs.casks }}
     steps:
@@ -60,6 +61,7 @@ jobs:
     needs: detect_casks
     if: ${{ needs.detect_casks.outputs.casks != '[]' && needs.detect_casks.outputs.casks != '' }}
     runs-on: macos-15
+    timeout-minutes: 5
     steps:
       - name: Set up Homebrew
         id: set-up-homebrew
@@ -90,6 +92,7 @@ jobs:
     needs: detect_casks
     if: ${{ needs.detect_casks.outputs.casks != '[]' && needs.detect_casks.outputs.casks != '' }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -120,6 +123,7 @@ jobs:
       - name: Trust fasmat/trader-workstation tap
         run: brew trust fasmat/trader-workstation
       - name: Install cask
+        timeout-minutes: 10
         run: brew install --cask "${{ matrix.cask }}"
       - name: Start Trader Workstation
         if: startsWith(matrix.cask, 'trader-workstation')
@@ -186,9 +190,15 @@ jobs:
       - audit_casks
       - test_casks
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - name: Set final CI status
         run: |
+          if [[ "${{ needs.detect_casks.result }}" != "success" ]]; then
+            echo "Cask detection failed."
+            exit 1
+          fi
+
           if [[ "${{ needs.detect_casks.outputs.casks }}" == "[]" || "${{ needs.detect_casks.outputs.casks }}" == "" ]]; then
             echo "No casks to test. Passing job."
             exit 0
